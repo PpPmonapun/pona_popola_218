@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pomona的像素宇宙</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Press Start 2P', cursive;
+            image-rendering: pixelated;
+        }
+        
+        body {
+            background: #2d0042;
+            background-image: 
+                linear-gradient(rgba(77, 0, 115, 0.7), rgba(45, 0, 66, 0.7)),
+                repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0, 0, 0, 0.2) 2px, rgba(0, 0, 0, 0.2) 4px);
+            color: #f3e5f5;
+            min-height: 100vh;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+            border: 4px solid #9c27b0;
+            background-color: rgba(74, 20, 140, 0.8);
+            box-shadow: 0 0 20px #7b1fa2;
+            position: relative;
+        }
+        
+        .pixel-border {
+            border: 4px solid #e1bee7;
+            position: relative;
+            padding: 15px;
+            background: #4a148c;
+            box-shadow: inset 0 0 0 4px #7b1fa2, 
+                        inset 0 0 0 8px #9c27b0;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .profile {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .avatar {
+            width: 150px;
+            height: 150px;
+            border: 4px solid #e1bee7;
+            border-radius: 0;
+            overflow: hidden;
+            box-shadow: 0 0 20px #ea80fc;
+            margin-bottom: 15px;
+            background: linear-gradient(45deg, #ce93d8, #ba68c8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+        
+        .avatar::before {
+            content: "";
+            position: absolute;
+            top: -4px;
+            left: -4px;
+            right: -4px;
+            bottom: -4px;
+            border: 4px solid #7b1fa2;
+            z-index: -1;
+        }
+        
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .username {
+            font-size: 24px;
+            color: #e1bee7;
+            text-shadow: 3px 3px 0 #7b1fa2;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+        
+        .portal-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .portal {
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(45deg, #8e24aa, #ab47bc);
+            border: 4px solid #e1bee7;
+            border-radius: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 0 15px #ce93d8;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .portal:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 10px 25px #ea80fc;
+            animation: portal-glow 1.5s infinite alternate;
+        }
+        
+        @keyframes portal-glow {
+            from { box-shadow: 0 0 15px #ce93d8; }
+            to { box-shadow: 0 0 30px #ea80fc, 0 0 40px #e1bee7; }
+        }
+        
+        .portal i {
+            font-size: 50px;
+            margin-bottom: 15px;
+            color: #f3e5f5;
+        }
+        
+        .portal-title {
+            font-size: 16px;
+            color: #f3e5f5;
+            text-shadow: 2px 2px 0 #7b1fa2;
+        }
+        
+        /* 外星人设计 */
+        .alien-container {
+            position: relative;
+            width: 250px;
+            height: 250px;
+            margin: 40px auto;
+            perspective: 1000px;
+        }
+        
+        .alien {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: rotate 15s infinite linear;
+        }
+        
+        @keyframes rotate {
+            from { transform: rotateY(0) rotateX(10deg); }
+            to { transform: rotateY(360deg) rotateX(10deg); }
+        }
+        
+        .alien-head {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            background: #7e57c2;
+            border: 4px solid #5e35b1;
+            border-radius: 50%;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%) translateZ(40px);
+            box-shadow: inset 0 0 0 4px #9575cd;
+        }
+        
+        .alien-eye {
+            position: absolute;
+            width: 40px;
+            height: 60px;
+            background: #e1bee7;
+            border: 4px solid #5e35b1;
+            border-radius: 50%;
+            top: 40px;
+            animation: blink 5s infinite;
+        }
+        
+        @keyframes blink {
+            0%, 96%, 100% { height: 60px; }
+            98% { height: 10px; }
+        }
+        
+        .alien-eye.left {
+            left: 20px;
+        }
+        
+        .alien-eye.right {
+            right: 20px;
+        }
+        
+        .alien-pupil {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            background: #4a148c;
+            border-radius: 50%;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .alien-mouth {
+            position: absolute;
+            width: 60px;
+            height: 20px;
+            background: #f48fb1;
+            border: 4px solid #5e35b1;
+            border-radius: 0 0 20px 20px;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .alien-body {
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            background: #7e57c2;
+            border: 4px solid #5e35b1;
+            border-radius: 30% 30% 40% 40%;
+            top: 130px;
+            left: 50%;
+            transform: translateX(-50%) translateZ(20px);
+            box-shadow: inset 0 0 0 4px #9575cd;
+        }
+        
+        .alien-antena {
+            position: absolute;
+            width: 10px;
+            height: 40px;
+            background: #7e57c2;
+            border: 4px solid #5e35b1;
+            top: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .alien-antena::after {
+            content: "";
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #e1bee7;
+            border: 4px solid #5e35b1;
+            border-radius: 50%;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .music-player {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(142, 36, 170, 0.9);
+            border: 4px solid #e1bee7;
+            border-radius: 0;
+            padding: 10px;
+            width: 250px;
+            z-index: 100;
+        }
+        
+        .music-player h3 {
+            font-size: 12px;
+            margin-bottom: 10px;
+            color: #f3e5f5;
+            text-align: center;
+        }
+        
+        .music-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .music-btn {
+            width: 40px;
+            height: 40px;
+            background: #7b1fa2;
+            border: 4px solid #e1bee7;
+            border-radius: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            color: #f3e5f5;
+        }
+        
+        .universe-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(45deg, #8e24aa, #ab47bc);
+            border: 4px solid #e1bee7;
+            border-radius: 0;
+            padding: 10px 15px;
+            color: #f3e5f5;
+            cursor: pointer;
+            z-index: 100;
+            box-shadow: 0 0 10px #ce93d8;
+            font-size: 14px;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background: linear-gradient(45deg, #4a148c, #7b1fa2);
+            border: 4px solid #e1bee7;
+            border-radius: 0;
+            padding: 20px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 0 25px #ea80fc;
+            position: relative;
+        }
+        
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            cursor: pointer;
+            font-size: 20px;
+            color: #e1bee7;
+        }
+        
+        .resume-content, .blog-content, .calendar-content {
+            padding: 20px;
+        }
+        
+        h2 {
+            color: #e1bee7;
+            text-shadow: 2px 2px 0 #7b1fa2;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .blog-form {
+            margin-bottom: 20px;
+        }
+        
+        textarea {
+            width: 100%;
+            background: rgba(227, 229, 245, 0.1);
+            border: 4px solid #e1bee7;
+            border-radius: 0;
+            padding: 10px;
+            color: #f3e5f5;
+            margin-bottom: 10px;
+            font-size: 14px;
+            resize: none;
+        }
+        
+        button {
+            background: #7b1fa2;
+            border: 4px solid #e1bee7;
+            color: #f3e5f5;
+            padding: 10px 15px;
+            border-radius: 0;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        button:hover {
+            background: #9c27b0;
+        }
+        
+        .blog-posts {
+            margin-top: 20px;
+        }
+        
+        .blog-post {
+            background: rgba(227, 229, 245, 0.1);
+            border: 4px solid #e1bee7;
+            border-radius: 0;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .blog-date {
+            font-size: 10px;
+            color: #ce93d8;
+            margin-bottom: 10px;
+        }
+        
+        /* 手机日历样式 */
+        .calendar {
+            background: rgba(227, 229, 245, 0.1);
+            border: 4px solid #e1bee7;
+            padding: 10px;
+        }
+        
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            padding: 10px;
+            background: #7b1fa2;
+            border: 4px solid #e1bee7;
+        }
+        
+        .calendar-nav {
+            cursor: pointer;
+            color: #e1bee7;
+        }
+        
+        .calendar-title {
+            font-size: 14px;
+            color: #f3e5f5;
+        }
+        
+        .weekdays {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 5px;
+            margin-bottom: 5px;
+        }
+        
+        .weekday {
+            text-align: center;
+            font-size: 10px;
+            color: #ce93d8;
+            padding: 5px;
+        }
+        
+        .days {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 5px;
+        }
+        
+        .day {
+            height: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 2px solid #e1bee7;
+            font-size: 12px;
+            cursor: pointer;
+            background: rgba(227, 229, 245, 0.1);
+            transition: background 0.3s;
+        }
+        
+        .day:hover {
+            background: rgba(206, 147, 216, 0.3);
+        }
+        
+        .day.other-month {
+            color: #7b1fa2;
+        }
+        
+        .day.today {
+            background: #9c27b0;
+            color: #f3e5f5;
+        }
+        
+        .day.event::after {
+            content: "";
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: #e1bee7;
+            border-radius: 50%;
+            bottom: 3px;
+        }
+        
+        .universe-content {
+            text-align: center;
+        }
+        
+        .photo-upload {
+            margin-bottom: 20px;
+        }
+        
+        .photo-gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .photo-item {
+            width: 100%;
+            padding-bottom: 100%;
+            position: relative;
+            border: 4px solid #e1bee7;
+            border-radius: 0;
+            overflow: hidden;
+        }
+        
+        .photo-item img {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        /* 像素风格装饰元素 */
+        .pixel-decoration {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #e1bee7;
+            z-index: -1;
+        }
+        
+        .decoration-1 {
+            top: 10%;
+            left: 5%;
+            animation: float 6s infinite ease-in-out;
+        }
+        
+        .decoration-2 {
+            top: 20%;
+            right: 10%;
+            animation: float 8s infinite ease-in-out;
+        }
+        
+        .decoration-3 {
+            bottom: 15%;
+            left: 15%;
+            animation: float 10s infinite ease-in-out;
+        }
+        
+        .decoration-4 {
+            bottom: 25%;
+            right: 20%;
+            width: 30px;
+            height: 30px;
+            background: #9c27b0;
+            animation: float 7s infinite ease-in-out;
+        }
+        
+        .decoration-5 {
+            top: 30%;
+            left: 20%;
+            width: 15px;
+            height: 15px;
+            background: #7b1fa2;
+            animation: float 9s infinite ease-in-out;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .portal-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .portal {
+                width: 80%;
+                max-width: 250px;
+            }
+            
+            .alien-container {
+                width: 200px;
+                height: 200px;
+            }
+            
+            .music-player {
+                position: relative;
+                margin: 20px auto;
+                width: 90%;
+            }
+            
+            .universe-btn {
+                position: relative;
+                margin: 0 auto 20px;
+                display: block;
+                width: 80%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container pixel-border">
+        <header>
+            <div class="profile">
+                <div class="avatar">
+                    <i class="fas fa-cat fa-5x" style="color: #f3e5f5;"></i>
+                </div>
+                <div class="username">Pomona</div>
+            </div>
+        </header>
+        
+        <div class="portal-container">
+            <div class="portal" id="resume-portal">
+                <i class="fas fa-file-alt"></i>
+                <div class="portal-title">简历</div>
+            </div>
+            
+            <div class="portal" id="blog-portal">
+                <i class="fas fa-book"></i>
+                <div class="portal-title">博客</div>
+            </div>
+            
+            <div class="portal" id="calendar-portal">
+                <i class="fas fa-calendar-days"></i>
+                <div class="portal-title">日程</div>
+            </div>
+        </div>
+        
+        <div class="alien-container">
+            <div class="alien">
+                <div class="alien-head">
+                    <div class="alien-eye left">
+                        <div class="alien-pupil"></div>
+                    </div>
+                    <div class="alien-eye right">
+                        <div class="alien-pupil"></div>
+                    </div>
+                    <div class="alien-mouth"></div>
+                    <div class="alien-antena"></div>
+                </div>
+                <div class="alien-body"></div>
+            </div>
+        </div>
+        
+        <div class="music-player pixel-border">
+            <h3>像素宇宙音乐</h3>
+            <div class="music-controls">
+                <div class="music-btn" id="play-btn">
+                    <i class="fas fa-play"></i>
+                </div>
+                <div class="music-btn" id="pause-btn">
+                    <i class="fas fa-pause"></i>
+                </div>
+            </div>
+            <audio id="bg-music" loop>
+                <source src="https://cdn.pixabay.com/download/audio/2021/10/25/audio_172d7dec90.mp3?filename=little-idea-588.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+        
+        <button class="universe-btn pixel-border" id="universe-btn">
+            <i class="fas fa-star"></i> 宇宙相册
+        </button>
+        
+        <!-- 像素风格装饰 -->
+        <div class="pixel-decoration decoration-1"></div>
+        <div class="pixel-decoration decoration-2"></div>
+        <div class="pixel-decoration decoration-3"></div>
+        <div class="pixel-decoration decoration-4"></div>
+        <div class="pixel-decoration decoration-5"></div>
+    </div>
+    
+    <!-- 简历模态框 -->
+    <div class="modal" id="resume-modal">
+        <div class="modal-content pixel-border">
+            <span class="close-btn" id="close-resume">&times;</span>
+            <div class="resume-content">
+                <h2>Pona - 外星探索者简历</h2>
+                <p>姓名: Pona</p>
+                <p>物种: Zorbonian星人</p>
+                <p>母星: Zorbon</p>
+                <p>年龄: 237地球年</p>
+                <br>
+                <p>专业技能:</p>
+                <p>- 超光速旅行</p>
+                <p>- 跨物种沟通</p>
+                <p>- 反重力技术</p>
+                <p>- 恒星能量收集</p>
+                <br>
+                <p>工作经验:</p>
+                <p>- 仙女座星系大使 (150-200地球年)</p>
+                <p>- 银河系和平维护员 (100-150地球年)</p>
+                <p>- 火星殖民地顾问 (50-100地球年)</p>
+                <br>
+                <p>教育背景:</p>
+                <p>- 星际外交学院 - 跨星系关系博士</p>
+                <p>- 超维空间大学 - 量子物理学硕士</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 博客模态框 -->
+    <div class="modal" id="blog-modal">
+        <div class="modal-content pixel-border">
+            <span class="close-btn" id="close-blog">&times;</span>
+            <div class="blog-content">
+                <h2>太空漫游笔记</h2>
+                <div class="blog-form">
+                    <textarea id="blog-input" placeholder="写下你的太空见闻..." rows="4"></textarea>
+                    <button id="add-blog">发布博客</button>
+                </div>
+                <div class="blog-posts" id="blog-posts">
+                    <!-- 博客内容将在这里动态生成 -->
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 日程模态框 -->
+    <div class="modal" id="calendar-modal">
+        <div class="modal-content pixel-border">
+            <span class="close-btn" id="close-calendar">&times;</span>
+            <div class="calendar-content">
+                <h2>星际日程表</h2>
+                <div class="calendar">
+                    <div class="calendar-header">
+                        <div class="calendar-nav" id="prev-month">&lt;</div>
+                        <div class="calendar-title" id="current-month">March 2023</div>
+                        <div class="calendar-nav" id="next-month">&gt;</div>
+                    </div>
+                    <div class="weekdays">
+                        <div class="weekday">日</div>
+                        <div class="weekday">一</div>
+                        <div class="weekday">二</div>
+                        <div class="weekday">三</div>
+                        <div class="weekday">四</div>
+                        <div class="weekday">五</div>
+                        <div class="weekday">六</div>
+                    </div>
+                    <div class="days" id="calendar-days">
+                        <!-- 日历天数将在这里动态生成 -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 宇宙相册模态框 -->
+    <div class="modal" id="universe-modal">
+        <div class="modal-content pixel-border">
+            <span class="close-btn" id="close-universe">&times;</span>
+            <div class="universe-content">
+                <h2>宇宙相册</h2>
+                <div class="photo-upload">
+                    <input type="file" id="photo-upload" accept="image/*">
+                    <button id="upload-btn">上传照片</button>
+                </div>
+                <div class="photo-gallery" id="photo-gallery">
+                    <!-- 照片将在这里动态生成 -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 获取元素
+            const resumePortal = document.getElementById('resume-portal');
+            const blogPortal = document.getElementById('blog-portal');
+            const calendarPortal = document.getElementById('calendar-portal');
+            const universeBtn = document.getElementById('universe-btn');
+            
+            const resumeModal = document.getElementById('resume-modal');
+            const blogModal = document.getElementById('blog-modal');
+            const calendarModal = document.getElementById('calendar-modal');
+            const universeModal = document.getElementById('universe-modal');
+            
+            const closeResume = document.getElementById('close-resume');
+            const closeBlog = document.getElementById('close-blog');
+            const closeCalendar = document.getElementById('close-calendar');
+            const closeUniverse = document.getElementById('close-universe');
+            
+            const playBtn = document.getElementById('play-btn');
+            const pauseBtn = document.getElementById('pause-btn');
+            const bgMusic = document.getElementById('bg-music');
+            
+            const blogInput = document.getElementById('blog-input');
+            const addBlogBtn = document.getElementById('add-blog');
+            const blogPosts = document.getElementById('blog-posts');
+            
+            const photoUpload = document.getElementById('photo-upload');
+            const uploadBtn = document.getElementById('upload-btn');
+            const photoGallery = document.getElementById('photo-gallery');
+            
+            // 日历相关元素
+            const prevMonthBtn = document.getElementById('prev-month');
+            const nextMonthBtn = document.getElementById('next-month');
+            const currentMonthElement = document.getElementById('current-month');
+            const calendarDays = document.getElementById('calendar-days');
+            
+            // 当前日期
+            let currentDate = new Date();
+            let currentYear = currentDate.getFullYear();
+            let currentMonth = currentDate.getMonth();
+            
+            // 打开模态框
+            resumePortal.addEventListener('click', () => resumeModal.style.display = 'flex');
+            blogPortal.addEventListener('click', () => blogModal.style.display = 'flex');
+            calendarPortal.addEventListener('click', () => {
+                calendarModal.style.display = 'flex';
+                generateCalendar(currentYear, currentMonth);
+            });
+            universeBtn.addEventListener('click', () => universeModal.style.display = 'flex');
+            
+            // 关闭模态框
+            closeResume.addEventListener('click', () => resumeModal.style.display = 'none');
+            closeBlog.addEventListener('click', () => blogModal.style.display = 'none');
+            closeCalendar.addEventListener('click', () => calendarModal.style.display = 'none');
+            closeUniverse.addEventListener('click', () => universeModal.style.display = 'none');
+            
+            // 点击模态框外部关闭
+            window.addEventListener('click', (e) => {
+                if (e.target === resumeModal) resumeModal.style.display = 'none';
+                if (e.target === blogModal) blogModal.style.display = 'none';
+                if (e.target === calendarModal) calendarModal.style.display = 'none';
+                if (e.target === universeModal) universeModal.style.display = 'none';
+            });
+            
+            // 音乐控制
+            playBtn.addEventListener('click', () => {
+                bgMusic.play();
+            });
+            
+            pauseBtn.addEventListener('click', () => {
+                bgMusic.pause();
+            });
+            
+            // 博客功能
+            function loadBlogPosts() {
+                const posts = JSON.parse(localStorage.getItem('blogPosts')) || [];
+                blogPosts.innerHTML = '';
+                
+                posts.forEach((post, index) => {
+                    const postElement = document.createElement('div');
+                    postElement.className = 'blog-post';
+                    postElement.innerHTML = `
+                        <div class="blog-date">${post.date}</div>
+                        <div class="blog-text">${post.text}</div>
+                        <button class="delete-blog" data-index="${index}">删除</button>
+                    `;
+                    blogPosts.appendChild(postElement);
+                });
+                
+                // 添加删除事件监听
+                document.querySelectorAll('.delete-blog').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const index = parseInt(this.getAttribute('data-index'));
+                        deleteBlogPost(index);
+                    });
+                });
+            }
+            
+            function addBlogPost() {
+                const text = blogInput.value.trim();
+                if (!text) return;
+                
+                const date = new Date().toLocaleString('zh-CN');
+                const posts = JSON.parse(localStorage.getItem('blogPosts')) || [];
+                
+                posts.push({ text, date });
+                localStorage.setItem('blogPosts', JSON.stringify(posts));
+                
+                blogInput.value = '';
+                loadBlogPosts();
+            }
+            
+            function deleteBlogPost(index) {
+                const posts = JSON.parse(localStorage.getItem('blogPosts')) || [];
+                posts.splice(index, 1);
+                localStorage.setItem('blogPosts', JSON.stringify(posts));
+                loadBlogPosts();
+            }
+            
+            addBlogBtn.addEventListener('click', addBlogPost);
+            
+            // 照片上传功能
+            function loadPhotos() {
+                const photos = JSON.parse(localStorage.getItem('universePhotos')) || [];
+                photoGallery.innerHTML = '';
+                
+                photos.forEach((photo, index) => {
+                    const photoElement = document.createElement('div');
+                    photoElement.className = 'photo-item';
+                    photoElement.innerHTML = `
+                        <img src="${photo}" alt="宇宙照片">
+                        <button class="delete-photo" data-index="${index}">删除</button>
+                    `;
+                    photoGallery.appendChild(photoElement);
+                });
+                
+                // 添加删除事件监听
+                document.querySelectorAll('.delete-photo').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const index = parseInt(this.getAttribute('data-index'));
+                        deletePhoto(index);
+                    });
+                });
+            }
+            
+            function uploadPhoto() {
+                const file = photoUpload.files[0];
+                if (!file) return;
+                
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const photos = JSON.parse(localStorage.getItem('universePhotos')) || [];
+                    photos.push(e.target.result);
+                    localStorage.setItem('universePhotos', JSON.stringify(photos));
+                    loadPhotos();
+                };
+                reader.readAsDataURL(file);
+            }
+            
+            function deletePhoto(index) {
+                const photos = JSON.parse(localStorage.getItem('universePhotos')) || [];
+                photos.splice(index, 1);
+                localStorage.setItem('universePhotos', JSON.stringify(photos));
+                loadPhotos();
+            }
+            
+            uploadBtn.addEventListener('click', uploadPhoto);
+            
+            // 日历功能
+            function generateCalendar(year, month) {
+                const firstDay = new Date(year, month, 1);
+                const lastDay = new Date(year, month + 1, 0);
+                const daysInMonth = lastDay.getDate();
+                const firstDayIndex = firstDay.getDay();
+                
+                const monthNames = ["一月", "二月", "三月", "四月", "五月", "六月",
+                                  "七月", "八月", "九月", "十月", "十一月", "十二月"];
+                
+                currentMonthElement.textContent = `${monthNames[month]} ${year}`;
+                
+                calendarDays.innerHTML = '';
+                
+                // 添加空白日期
+                for (let i = 0; i < firstDayIndex; i++) {
+                    const emptyDay = document.createElement('div');
+                    emptyDay.className = 'day other-month';
+                    calendarDays.appendChild(emptyDay);
+                }
+                
+                // 添加日期
+                const today = new Date();
+                for (let i = 1; i <= daysInMonth; i++) {
+                    const dayElement = document.createElement('div');
+                    dayElement.className = 'day';
+                    dayElement.textContent = i;
+                    
+                    // 标记今天
+                    if (year === today.getFullYear() && month === today.getMonth() && i === today.getDate()) {
+                        dayElement.classList.add('today');
+                    }
+                    
+                    // 随机添加一些事件标记
+                    if (Math.random() > 0.7) {
+                        dayElement.classList.add('event');
+                    }
+                    
+                    calendarDays.appendChild(dayElement);
+                }
+            }
+            
+            prevMonthBtn.addEventListener('click', () => {
+                currentMonth--;
+                if (currentMonth < 0) {
+                    currentMonth = 11;
+                    currentYear--;
+                }
+                generateCalendar(currentYear, currentMonth);
+            });
+            
+            nextMonthBtn.addEventListener('click', () => {
+                currentMonth++;
+                if (currentMonth > 11) {
+                    currentMonth = 0;
+                    currentYear++;
+                }
+                generateCalendar(currentYear, currentMonth);
+            });
+            
+            // 初始化加载数据
+            loadBlogPosts();
+            loadPhotos();
+            
+            // 添加像素风格提示
+            console.log("%c欢迎来到Pomona的像素宇宙!", "color: #ea80fc; font-size: 20px; font-family: 'Press Start 2P', cursive;");
+            console.log("%c这里充满了紫色的神秘和古早的像素魅力!", "color: #e1bee7; font-size: 16px;");
+        });
+    </script>
+</body>
+</html>
